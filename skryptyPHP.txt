@@ -1,0 +1,40 @@
+Skrypt 1 :
+ <?php
+    $conn = new mysqli("localhost", "root", "", "szkolenia");
+
+    $sql = "SELECT kod , nazwa , cena FROM kursy ORDER BY cena ASC;";
+
+    $result = $conn->query($sql);
+    if ($result !== false) {
+        while ($row = $result->fetch_assoc()) {
+            $kod = htmlspecialchars($row['kod']);
+            $nazwa = htmlspecialchars($row['nazwa']);
+            $cena = htmlspecialchars($row['cena']);
+
+            $imgFile = $kod . '.jpg';
+            $imgPath = __DIR__ . DIRECTORY_SEPARATOR . $imgFile;
+            if (file_exists($imgPath)) {
+                $imgTag = '<img src="' . htmlspecialchars($imgFile) . '" alt="kurs" style="max-width:120px">';
+            } else {
+                $imgTag = 'brak zdjęcia';
+            }
+
+            echo '<tr>';
+            echo '<td>' . $imgTag . '</td>';
+            echo '<td>' . $nazwa . '</td>';
+            echo '<td>' . $cena . '</td>';
+            echo '</tr>';
+        }
+    }
+
+Skrypt 2 : 
+<?php
+    $sql = "SELECT nazwa FROM kursy;";
+    $result = $conn->query($sql);
+    if ($result !== false) {
+        while ($row = $result->fetch_assoc()) {
+            $nazwa = htmlspecialchars($row['nazwa']);
+            echo '<option value="' . $nazwa . '">' . $nazwa . '</option>';
+        }
+    }
+    ?>
